@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 강의실 | (주)한국파크골프협회</title>
+<meta name="description" content="한국파크골프협회 온라인 강의실. 파크골프지도사·파크골프심판 1급 20강.">
+<link rel="canonical" href="https://kpg-parkgolf.com/classroom.html">
+<meta name="theme-color" content="#0b1f4b">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="./" aria-label="(주)한국파크골프협회 홈">
+      <img src="favicon.svg" alt="" width="44" height="44">
+      <span><b>한국파크골프협회</b><small>KOREA PARK GOLF ASSOCIATION</small></span>
+    </a>
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="./#verify">공신력 확인</a>
+      <a href="./#course">자격 안내</a>
+      <a href="./#process">취득 절차</a>
+      <a href="./#fee">비용·환불</a>
+      <a href="classroom.html">내 강의실</a>
+    </nav>
+    <div class="hd-btns">
+      <a class="btn btn-gray" href="join.html">회원가입</a>
+      <a class="btn btn-navy" href="apply.html">수강신청</a>
+    </div>
+    <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+  <section class="cr-top">
+    <div class="wrap">
+      <p class="eyebrow">내 강의실</p>
+      <h1 id="crTitle">-</h1>
+      <p class="meta" id="crMeta">-</p>
+      <div class="cr-tabs" id="crTabs"><a href="?c=871" data-c="871">파크골프지도사 1급</a><a href="?c=892" data-c="892">파크골프심판 1급</a></div>
+      <div class="prog">
+        <div class="prog-row"><span>출석률 <span id="pct">0</span>%</span><span><span id="doneCnt">0</span> / 20강 수강 완료</span></div>
+        <div class="prog-bar" aria-hidden="true"><i id="bar"></i><b title="합격 기준 60%"></b></div>
+        <small>합격 기준 : 출석률 60% 이상 + 온라인 시험 60점 이상 · 강의를 90% 이상 시청하면 수강 완료로 표시됩니다.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-body">
+    <div class="wrap">
+      <div class="cr-grid">
+        <div>
+          <div class="player">
+            <video id="vid" controls playsinline preload="metadata" controlslist="nodownload" oncontextmenu="return false"></video>
+            <div class="ready" id="ready"><b>강의 영상 준비 중입니다</b><span>영상이 등록되면 이 화면에서 바로 재생됩니다.</span></div>
+          </div>
+          <div class="now">
+            <h2 id="nowTitle">-</h2>
+            <div class="ctl"><button class="btn btn-line" type="button" id="prevLec">이전 강의</button><button class="btn btn-navy" type="button" id="nextLec">다음 강의</button></div>
+          </div>
+          <div class="cr-cards">
+            <div class="cr-card lock" id="examCard">
+              <h3>온라인 시험</h3>
+              <p id="examMsg">출석률 60% 이상이 되면 시험 응시 안내를 받으실 수 있습니다.</p>
+              <a class="btn btn-line" href="tel:0264623711">시험 응시 문의</a>
+            </div>
+            <div class="cr-card">
+              <h3>자격증 발급</h3>
+              <p>시험 합격 후, 자격증이 필요하실 때만 발급을 신청하시면 됩니다.</p>
+              <button class="btn btn-navy" type="button" id="issueBtn" aria-expanded="false" aria-controls="issueBox">자격증 발급이 필요해요</button>
+            </div>
+          </div>
+          <div class="issue-box" id="issueBox">
+            <div class="summary" style="margin-top:16px">
+              <h3>비용 안내</h3>
+              <dl><dt>강의 수강료</dt><dd>0원 (정가 400,000원, 전액 장학 지원)</dd><dt>시험 응시료</dt><dd>0원</dd><dt>자격증 발급비</dt><dd>90,000원 (합격 후 발급을 원할 때만, 카드형 + 상장형)</dd></dl>
+            </div>
+            <div class="summary">
+              <h3>발급 절차 · 환불 기준</h3>
+              <dl><dt>발급 신청</dt><dd>합격 후 7일 이내</dd><dt>협회 심사</dt><dd>영업일 3일 후 실물 배송</dd><dt>환불</dt><dd>결제일 다음 날 오전 11시 전까지 요청 가능 · 이후 제작이 시작되면 단순 변심 환불 제한</dd></dl>
+            </div>
+            <a class="btn btn-blue btn-lg" href="tel:0264623711">자격증 발급 신청 문의 02-6462-3711</a>
+          </div>
+        </div>
+        <div class="lec-list">
+          <h3>커리큘럼 <small>총 20강 · 이론중심 · 사례안내 · 2026 최신 강의</small></h3>
+          <ol id="lecs"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="gate-in">
+    <img src="img/icon_shield.png" alt="" width="90" height="90">
+    <h2 id="gateT">회원가입 후 이용할 수 있습니다</h2>
+    <p>내 강의실은 회원가입 신청 후 이용하실 수 있습니다.</p>
+    <div class="nav-btns"><a class="btn btn-line btn-lg" href="./">홈으로</a><a class="btn btn-navy btn-lg" href="join.html">회원가입</a></div>
+  </div>
+</div>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <p>(주)한국파크골프협회 ㅣ 주소 : (06180) 서울특별시 강남구 영동대로85길 30 (대치동, 은탑타워) 4층 3호 ㅣ 대표번호 : 02-6462-3711</p>
+      <p>Copyright © 2026 Korea Park Golf Association. All Rights Reserved.</p>
+      <p class="ai-note">사이트 내 일부 사진은 AI로 생성한 이미지입니다.</p>
+    </div>
+  </div>
+</footer>
+<script src="lectures.js"></script>
+<script>
+(function(){
+  var hd=document.getElementById('hd'),mb=hd.querySelector('.menu-btn');
+  mb.addEventListener('click',function(){var o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false')});
+  var member=null;try{member=JSON.parse(localStorage.getItem('kpg_member')||'null')}catch(e){}
+  if(!member){document.getElementById('gate').classList.add('on');}
+  var qs=new URLSearchParams(location.search),c=qs.get('c')||(member&&member.course)||'871';
+  if(!KPG_LECTURES[c])c='871';
+  var L=KPG_LECTURES[c],key='kpg_prog_'+c,prog={};
+  try{prog=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  document.getElementById('crTitle').textContent=L.name;
+  document.getElementById('crMeta').textContent='등록번호 '+L.no+' · 주무부처 문화체육관광부 · 수강 기간 2주 이내';
+  document.querySelectorAll('#crTabs a').forEach(function(a){a.classList.toggle('on',a.dataset.c===c)});
+  var vid=document.getElementById('vid'),ready=document.getElementById('ready'),list=document.getElementById('lecs'),cur=0;
+  function pad(n){return (n<10?'0':'')+n}
+  function src(i){return KPG_VIDEO_BASE+L.folder+'/'+pad(i+1)+'.mp4'}
+  function save(){try{localStorage.setItem(key,JSON.stringify(prog))}catch(e){}}
+  function render(){
+    list.innerHTML='';var done=0;
+    L.titles.forEach(function(t,i){if(prog[i])done++;
+      var li=document.createElement('li'),b=document.createElement('button');b.type='button';if(i===cur)b.className='cur';
+      b.innerHTML='<span class="no">'+(i+1)+'</span><span class="tt">'+t+'</span><span class="st'+(prog[i]?' done':'')+'">'+(prog[i]?'수강 완료':(i===cur?'수강 중':'미수강'))+'</span>';
+      b.onclick=function(){load(i,true)};li.appendChild(b);list.appendChild(li);});
+    var pct=Math.round(done/L.titles.length*100);
+    document.getElementById('pct').textContent=pct;document.getElementById('doneCnt').textContent=done;document.getElementById('bar').style.width=pct+'%';
+    var ex=document.getElementById('examCard');
+    if(pct>=60){ex.classList.remove('lock');document.getElementById('examMsg').textContent='출석 기준(60%)을 충족했습니다. 담당자에게 시험 응시 안내를 받으세요.';}
+  }
+  function load(i,play){cur=i;ready.classList.remove('on');vid.src=src(i);
+    document.getElementById('nowTitle').textContent=(i+1)+'강. '+L.titles[i];render();
+    if(play){var p=vid.play();if(p&&p.catch)p.catch(function(){})}}
+  vid.addEventListener('error',function(){ready.classList.add('on')});
+  vid.addEventListener('timeupdate',function(){if(vid.duration&&vid.currentTime/vid.duration>=0.9&&!prog[cur]){prog[cur]=1;save();render();}});
+  vid.addEventListener('ended',function(){if(cur<L.titles.length-1)load(cur+1,true)});
+  document.getElementById('prevLec').onclick=function(){if(cur>0)load(cur-1,true)};
+  document.getElementById('nextLec').onclick=function(){if(cur<L.titles.length-1)load(cur+1,true)};
+  var first=0;for(var k=0;k<L.titles.length;k++){if(!prog[k]){first=k;break}}
+  load(first,false);
+  var ib=document.getElementById('issueBtn'),box=document.getElementById('issueBox');
+  ib.onclick=function(){var o=box.classList.toggle('on');ib.setAttribute('aria-expanded',o?'true':'false');if(o)box.scrollIntoView({behavior:'smooth',block:'start'})};
+})();
+</script>
+</body>
+</html>
