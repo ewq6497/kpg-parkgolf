@@ -7,7 +7,9 @@
 <meta name="description" content="한국파크골프협회 회원가입. 파크골프지도사·파크골프심판 1급 수강 안내.">
 <link rel="canonical" href="https://kpg-parkgolf.com/join.html">
 <meta name="theme-color" content="#0b1f4b">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="style2.css">
 </head>
@@ -15,7 +17,7 @@
 <header class="hd" id="hd">
   <div class="wrap hd-in">
     <a class="logo" href="./" aria-label="(주)한국파크골프협회 홈">
-      <img src="favicon.svg" alt="" width="44" height="44">
+      <img src="logo.png" alt="" width="44" height="44">
       <span><b>한국파크골프협회</b><small>KOREA PARK GOLF ASSOCIATION</small></span>
     </a>
     <nav class="gnb" aria-label="주요 메뉴">
@@ -45,7 +47,6 @@
       <div id="joinArea">
         <form class="join-form" id="joinForm2" novalidate>
           
-<div class="form-row"><label for="jcourse">희망 과정</label><select id="jcourse" name="course"><option value="">과정을 선택해 주세요</option><option value="871">파크골프지도사 1급</option><option value="892">파크골프심판 1급</option></select></div>
 <div class="form-row"><label for="jname">이름</label><input id="jname" name="name_" autocomplete="name" placeholder="이름을 입력해 주세요"></div>
 <div class="form-row"><label id="jtel">휴대폰 번호</label><div class="tel3" role="group" aria-labelledby="jtel">
   <select name="tel1" aria-label="휴대폰 앞자리"><option>010</option><option>011</option><option>016</option><option>017</option><option>018</option><option>019</option></select>
@@ -57,7 +58,7 @@
   <details><summary>개인정보 수집·이용 안내 보기</summary>
     <table>
       <tr><th>수집·이용 목적</th><td>회원가입 접수, 수강 안내 및 상담 연락</td></tr>
-      <tr><th>수집 항목</th><td>이름, 휴대폰 번호, 희망 과정, 통화 가능 시간</td></tr>
+      <tr><th>수집 항목</th><td>이름, 휴대폰 번호, 통화 가능 시간</td></tr>
       <tr><th>보유·이용 기간</th><td>목적 달성 시까지 보관하며, 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관합니다. 동의를 철회하시면 지체 없이 파기합니다.</td></tr>
       <tr><th>처리 기관</th><td>(주)한국파크골프협회, 교육운영기관 한국자격증협회(수강 안내 상담)</td></tr>
     </table>
@@ -71,7 +72,7 @@
       <div class="done-box" id="joinDone" style="display:none">
         <img src="img/icon_cert.png" alt="" width="110" height="110">
         <h2 tabindex="-1">회원가입 신청이 접수되었습니다</h2>
-        <p><b id="jdName">-</b>님, <b id="jdCourse">-</b> 과정 회원가입 신청이 접수되었습니다.<br>선택하신 시간에 담당자가 연락드려 수강 방법을 안내해 드립니다.</p>
+        <p><b id="jdName">-</b>님, 회원가입 신청이 접수되었습니다.<br>선택하신 시간에 담당자가 연락드려 수강 방법을 안내해 드립니다.</p>
         <div class="nav-btns" style="justify-content:center"><a class="btn btn-blue btn-lg" id="jdEnter" href="classroom.html">내 강의실 입장</a></div>
       </div>
       <aside class="join-side">
@@ -104,12 +105,12 @@
   var hd=document.getElementById('hd'),mb=hd.querySelector('.menu-btn');
   mb.addEventListener('click',function(){var o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false')});
   var f=document.getElementById('joinForm2');
-  var pre=new URLSearchParams(location.search).get('item');if(pre)f.course.value=pre;
-  f.addEventListener('submit',function(e){e.preventDefault();var course=f.course.value;
+  var pre=new URLSearchParams(location.search).get('item');
+  f.addEventListener('submit',function(e){e.preventDefault();var course=(pre==='871'||pre==='892')?pre:'';
     kpgSubmitJoin(f,course,function(r){
       try{localStorage.setItem('kpg_member',JSON.stringify({name:r.name,course:course,at:Date.now()}))}catch(x){}
-      document.getElementById('jdName').textContent=r.name;document.getElementById('jdCourse').textContent=r.course;
-      document.getElementById('jdEnter').href='classroom.html?c='+course;
+      document.getElementById('jdName').textContent=r.name;
+      document.getElementById('jdEnter').href='classroom.html'+(course?'?c='+course:'');
       document.getElementById('joinArea').style.display='none';var d=document.getElementById('joinDone');d.style.display='block';d.querySelector('h2').focus();
     });
   });
