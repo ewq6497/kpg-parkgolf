@@ -8,7 +8,9 @@
 <link rel="canonical" href="https://kpg-parkgolf.com/classroom.html">
 <meta name="theme-color" content="#0b1f4b">
 <meta name="robots" content="noindex">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="style2.css">
 </head>
@@ -16,7 +18,7 @@
 <header class="hd" id="hd">
   <div class="wrap hd-in">
     <a class="logo" href="./" aria-label="(주)한국파크골프협회 홈">
-      <img src="favicon.svg" alt="" width="44" height="44">
+      <img src="logo.png" alt="" width="44" height="44">
       <span><b>한국파크골프협회</b><small>KOREA PARK GOLF ASSOCIATION</small></span>
     </a>
     <nav class="gnb" aria-label="주요 메뉴">
@@ -43,7 +45,7 @@
       <div class="prog">
         <div class="prog-row"><span>출석률 <span id="pct">0</span>%</span><span><span id="doneCnt">0</span> / 20강 수강 완료</span></div>
         <div class="prog-bar" aria-hidden="true"><i id="bar"></i><b title="합격 기준 60%"></b></div>
-        <small>합격 기준 : 출석률 60% 이상 + 온라인 시험 60점 이상 · 강의를 90% 이상 시청하면 수강 완료로 표시됩니다.</small>
+        <small>합격 기준 : 출석률 60% 이상 + 온라인 시험 60점 이상 · 강의 화면에서 시청한 시간이 영상 길이의 90% 이상이면 수강 완료로 표시됩니다.</small>
       </div>
     </div>
   </section>
@@ -53,11 +55,11 @@
       <div class="cr-grid">
         <div>
           <div class="player">
-            <video id="vid" controls playsinline preload="metadata" controlslist="nodownload" oncontextmenu="return false"></video>
-            <div class="ready" id="ready"><b>강의 영상 준비 중입니다</b><span>영상이 등록되면 이 화면에서 바로 재생됩니다.</span></div>
+            <div id="frameBox" class="frame-box"></div>
+            <button type="button" class="ready on" id="ready"><span class="play-ic" aria-hidden="true">▶</span><b id="readyT">강의 재생</b><span id="readyD"></span></button>
           </div>
           <div class="now">
-            <h2 id="nowTitle">-</h2>
+            <div><h2 id="nowTitle">-</h2><p class="watch" id="watchTxt"></p></div>
             <div class="ctl"><button class="btn btn-line" type="button" id="prevLec">이전 강의</button><button class="btn btn-navy" type="button" id="nextLec">다음 강의</button></div>
           </div>
           <div class="cr-cards">
@@ -119,39 +121,49 @@
   if(!member){document.getElementById('gate').classList.add('on');}
   var qs=new URLSearchParams(location.search),c=qs.get('c')||(member&&member.course)||'871';
   if(!KPG_LECTURES[c])c='871';
-  var L=KPG_LECTURES[c],key='kpg_prog_'+c,prog={};
-  try{prog=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  var L=KPG_LECTURES[c],LS=L.lectures,key='kpg_watch_'+c,w={};
+  try{w=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
   document.getElementById('crTitle').textContent=L.name;
-  document.getElementById('crMeta').textContent='등록번호 '+L.no+' · 주무부처 문화체육관광부 · 수강 기간 2주 이내';
+  var totMin=Math.round(LS.reduce(function(a,x){return a+x.d},0)/60);
+  document.getElementById('crMeta').textContent='등록번호 '+L.no+' · 주무부처 문화체육관광부 · 총 20강 '+Math.floor(totMin/60)+'시간 '+(totMin%60)+'분 · 수강 기간 2주 이내';
   document.querySelectorAll('#crTabs a').forEach(function(a){a.classList.toggle('on',a.dataset.c===c)});
-  var vid=document.getElementById('vid'),ready=document.getElementById('ready'),list=document.getElementById('lecs'),cur=0;
-  function pad(n){return (n<10?'0':'')+n}
-  function src(i){return KPG_VIDEO_BASE+L.folder+'/'+pad(i+1)+'.mp4'}
-  function save(){try{localStorage.setItem(key,JSON.stringify(prog))}catch(e){}}
+  var box=document.getElementById('frameBox'),ready=document.getElementById('ready'),list=document.getElementById('lecs'),cur=0,playing=false;
+  function mmss(s){s=Math.round(s);return Math.floor(s/60)+'분'+(s%60?' '+(s%60)+'초':'')}
+  function done(i){return (w[i]||0)>=LS[i].d*0.9}
+  function save(){try{localStorage.setItem(key,JSON.stringify(w))}catch(e){}}
+  function wtxt(){document.getElementById('watchTxt').textContent=done(cur)?'수강 완료':'시청 '+mmss(w[cur]||0)+' / '+mmss(LS[cur].d)+' (90% 이상 시청 시 수강 완료)'}
   function render(){
-    list.innerHTML='';var done=0;
-    L.titles.forEach(function(t,i){if(prog[i])done++;
+    list.innerHTML='';var n=0;
+    LS.forEach(function(x,i){if(done(i))n++;
       var li=document.createElement('li'),b=document.createElement('button');b.type='button';if(i===cur)b.className='cur';
-      b.innerHTML='<span class="no">'+(i+1)+'</span><span class="tt">'+t+'</span><span class="st'+(prog[i]?' done':'')+'">'+(prog[i]?'수강 완료':(i===cur?'수강 중':'미수강'))+'</span>';
+      var st=done(i)?'수강 완료':((w[i]||0)>0?Math.min(99,Math.floor((w[i]||0)/x.d*100))+'%':(i===cur?'수강 중':'미수강'));
+      b.innerHTML='<span class="no">'+(i+1)+'</span><span class="tt">'+x.t+'<small>'+Math.round(x.d/60)+'분</small></span><span class="st'+(done(i)?' done':'')+'">'+st+'</span>';
       b.onclick=function(){load(i,true)};li.appendChild(b);list.appendChild(li);});
-    var pct=Math.round(done/L.titles.length*100);
-    document.getElementById('pct').textContent=pct;document.getElementById('doneCnt').textContent=done;document.getElementById('bar').style.width=pct+'%';
+    var pct=Math.round(n/LS.length*100);
+    document.getElementById('pct').textContent=pct;document.getElementById('doneCnt').textContent=n;document.getElementById('bar').style.width=pct+'%';
     var ex=document.getElementById('examCard');
     if(pct>=60){ex.classList.remove('lock');document.getElementById('examMsg').textContent='출석 기준(60%)을 충족했습니다. 담당자에게 시험 응시 안내를 받으세요.';}
+    wtxt();
   }
-  function load(i,play){cur=i;ready.classList.remove('on');vid.src=src(i);
-    document.getElementById('nowTitle').textContent=(i+1)+'강. '+L.titles[i];render();
-    if(play){var p=vid.play();if(p&&p.catch)p.catch(function(){})}}
-  vid.addEventListener('error',function(){ready.classList.add('on')});
-  vid.addEventListener('timeupdate',function(){if(vid.duration&&vid.currentTime/vid.duration>=0.9&&!prog[cur]){prog[cur]=1;save();render();}});
-  vid.addEventListener('ended',function(){if(cur<L.titles.length-1)load(cur+1,true)});
+  function load(i,play){cur=i;playing=false;box.innerHTML='';
+    document.getElementById('nowTitle').textContent=(i+1)+'강. '+LS[i].t;
+    document.getElementById('readyT').textContent=(i+1)+'강 재생';document.getElementById('readyD').textContent=LS[i].t+' · '+Math.round(LS[i].d/60)+'분';
+    ready.classList.add('on');render();if(play)start();}
+  function start(){var f=document.createElement('iframe');
+    f.src='https://tv.naver.com/embed/'+LS[cur].v+'?autoPlay=true';f.title=(cur+1)+'강 '+LS[cur].t;
+    f.setAttribute('allow','autoplay; fullscreen; encrypted-media');f.setAttribute('allowfullscreen','');f.setAttribute('frameborder','0');
+    box.innerHTML='';box.appendChild(f);ready.classList.remove('on');playing=true;}
+  ready.onclick=start;
+  setInterval(function(){if(playing&&document.visibilityState==='visible'){var was=done(cur);w[cur]=Math.min(LS[cur].d,(w[cur]||0)+5);save();
+    if(!was&&done(cur)){render()}else{wtxt();var s=list.children[cur]&&list.children[cur].querySelector('.st');if(s&&!done(cur))s.textContent=Math.min(99,Math.floor(w[cur]/LS[cur].d*100))+'%';}}},5000);
   document.getElementById('prevLec').onclick=function(){if(cur>0)load(cur-1,true)};
-  document.getElementById('nextLec').onclick=function(){if(cur<L.titles.length-1)load(cur+1,true)};
-  var first=0;for(var k=0;k<L.titles.length;k++){if(!prog[k]){first=k;break}}
+  document.getElementById('nextLec').onclick=function(){if(cur<LS.length-1)load(cur+1,true)};
+  var first=0;for(var k=0;k<LS.length;k++){if(!done(k)){first=k;break}}
   load(first,false);
-  var ib=document.getElementById('issueBtn'),box=document.getElementById('issueBox');
-  ib.onclick=function(){var o=box.classList.toggle('on');ib.setAttribute('aria-expanded',o?'true':'false');if(o)box.scrollIntoView({behavior:'smooth',block:'start'})};
+  var ib=document.getElementById('issueBtn'),ibox=document.getElementById('issueBox');
+  ib.onclick=function(){var o=ibox.classList.toggle('on');ib.setAttribute('aria-expanded',o?'true':'false');if(o)ibox.scrollIntoView({behavior:'smooth',block:'start'})};
 })();
 </script>
+
 </body>
 </html>

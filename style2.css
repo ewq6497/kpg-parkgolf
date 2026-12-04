@@ -433,3 +433,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .gate-in .nav-btns{justify-content:center}
 @media (max-width:1000px){.cr-grid{grid-template-columns:1fr}.lec-list{max-height:none}}
 @media (max-width:640px){.cr-top h1{font-size:25px}.cr-cards{grid-template-columns:1fr}.now h2{font-size:19px}}
+
+.frame-box,.frame-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+button.ready{border:0;cursor:pointer;font:inherit;width:100%}
+.play-ic{width:72px;height:72px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:26px;padding-left:5px;margin-bottom:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+button.ready:hover .play-ic{transform:scale(1.06)}
+.watch{font-size:14px;color:var(--sub);margin-top:2px}
+.lec-list .tt small{display:block;font-size:12.5px;color:#9ca3af}
