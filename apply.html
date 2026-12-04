@@ -40,34 +40,16 @@
       <p class="eyebrow">수강신청</p>
       <h1>파크골프 자격 수강신청</h1>
       <p>파크골프지도사·파크골프심판 1급 · 수강료 0원 · 응시료 0원 · 온라인 수강</p>
-      <ol class="stepper" id="stepper">
-        <li class="on" aria-current="step"><i>1</i>과정 선택</li>
-        <li><i>2</i>유의사항 확인</li>
-        <li><i>3</i>회원가입</li>
-        <li><i>4</i>가입 완료</li>
+      <ol class="stepper" id="stepper" style="grid-template-columns:repeat(3,1fr)">
+        <li class="on" aria-current="step"><i>1</i>유의사항 확인</li>
+        <li><i>2</i>회원가입</li>
+        <li><i>3</i>가입 완료</li>
       </ol>
     </div>
   </section>
   <section class="apply-body">
     <div class="wrap">
       <div class="panel on" data-step="1">
-        <h2>수강할 과정을 선택해 주세요</h2>
-        <div class="pick">
-          <label><input type="radio" name="course" value="871"><span class="chk"></span>
-            <div class="ph"><img src="img/hero_instructor.jpg" alt="" width="1200" height="800"></div>
-            <div class="tx"><b>파크골프지도사 1급</b><span>제2026-003344호 · 총 20강 · 수강료 0원</span></div></label>
-          <label><input type="radio" name="course" value="892"><span class="chk"></span>
-            <div class="ph"><img src="img/hero_referee.jpg" alt="" width="1200" height="800"></div>
-            <div class="tx"><b>파크골프심판 1급</b><span>제2026-003345호 · 총 20강 · 수강료 0원</span></div></label>
-          <label class="dis"><input type="radio" name="course" value="inst" disabled><span class="chk"></span>
-            <div class="ph"><img src="img/hero_class.jpg" alt="" width="1200" height="800"></div>
-            <div class="tx"><b>파크골프강사 1급</b><span>제2026-003346호 · 현재 온라인 신청 미운영(대표번호 문의)</span></div></label>
-        </div>
-        <p class="err" id="err1" role="alert"></p>
-        <div class="nav-btns"><a class="btn btn-line btn-lg" href="./">처음으로</a><button class="btn btn-navy btn-lg" type="button" data-next>다음</button></div>
-      </div>
-
-      <div class="panel" data-step="2">
         <h2>신청 전 유의사항을 확인해 주세요</h2>
         <div class="summary">
           <h3>수강 안내</h3>
@@ -83,12 +65,12 @@
           <label><input type="checkbox" class="ag"> [필수] 수강은 회원가입 후 협회 온라인 강의실에서 진행되며, 수강 기간은 2주 이내임을 확인했습니다.</label>
         </div>
         <p class="err" id="err2" role="alert"></p>
-        <div class="nav-btns"><button class="btn btn-line btn-lg" type="button" data-prev>이전</button><button class="btn btn-navy btn-lg" type="button" data-next>다음</button></div>
+        <div class="nav-btns"><a class="btn btn-line btn-lg" href="./">처음으로</a><button class="btn btn-navy btn-lg" type="button" data-next>다음</button></div>
       </div>
 
-      <div class="panel" data-step="3">
+      <div class="panel" data-step="2">
         <h2>회원가입</h2>
-        <p style="color:var(--sub);margin:-8px 0 16px">신청 과정 : <b id="sumName" style="color:var(--ink)">-</b></p>
+        <p style="color:var(--sub);margin:-8px 0 16px;display:none" id="sumRow">신청 과정 : <b id="sumName" style="color:var(--ink)">-</b></p>
         <form class="join-form" id="joinForm" novalidate>
           
 
@@ -103,7 +85,7 @@
   <details><summary>개인정보 수집·이용 안내 보기</summary>
     <table>
       <tr><th>수집·이용 목적</th><td>회원가입 접수, 수강 안내 및 상담 연락</td></tr>
-      <tr><th>수집 항목</th><td>이름, 휴대폰 번호, 희망 과정, 통화 가능 시간</td></tr>
+      <tr><th>수집 항목</th><td>이름, 휴대폰 번호, 통화 가능 시간</td></tr>
       <tr><th>보유·이용 기간</th><td>목적 달성 시까지 보관하며, 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관합니다. 동의를 철회하시면 지체 없이 파기합니다.</td></tr>
       <tr><th>처리 기관</th><td>(주)한국파크골프협회, 교육운영기관 한국자격증협회(수강 안내 상담)</td></tr>
     </table>
@@ -115,11 +97,11 @@
         </form>
       </div>
 
-      <div class="panel" data-step="4">
+      <div class="panel" data-step="3">
         <div class="done-box">
           <img src="img/icon_cert.png" alt="" width="110" height="110">
           <h2>회원가입 신청이 접수되었습니다</h2>
-          <p><b id="doneName">-</b>님, <b id="doneCourse">-</b> 과정 회원가입 신청이 접수되었습니다.<br>선택하신 시간에 담당자가 연락드려 수강 방법을 안내해 드립니다.</p>
+          <p><b id="doneName">-</b>님, 회원가입 신청이 접수되었습니다.<br>내 강의실에서 바로 수강을 시작하실 수 있습니다.</p>
           <div class="nav-btns" style="justify-content:center"><a class="btn btn-blue btn-lg" id="enterBtn" href="classroom.html">내 강의실 입장</a></div>
           <p style="margin-top:16px;font-size:14px">문의 : 협회 대표번호 <a href="tel:0264623711" style="color:var(--blue);font-weight:700">02-6462-3711</a></p>
         </div>
@@ -143,9 +125,8 @@
   mb.addEventListener('click',function(){var o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false')});
   var C={'871':'파크골프지도사 1급','892':'파크골프심판 1급'};
   var step=1,panels=document.querySelectorAll('.panel'),lis=document.querySelectorAll('#stepper li');
-  var pre=new URLSearchParams(location.search).get('item');
-  if(C[pre]){var r=document.querySelector('input[value="'+pre+'"]');if(r)r.checked=true;}
-  function sel(){var r=document.querySelector('input[name=course]:checked');return r?r.value:null}
+  var pre=new URLSearchParams(location.search).get('item');var course=C[pre]?pre:'';
+  if(course){document.getElementById('sumName').textContent=C[course];document.getElementById('sumRow').style.display='block';}
   function show(n){step=n;panels.forEach(function(p){p.classList.toggle('on',+p.dataset.step===n)});
     lis.forEach(function(l,i){l.classList.toggle('on',i===n-1);l.classList.toggle('done',i<n-1);if(i===n-1)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});
     window.scrollTo({top:0,behavior:'smooth'});var h=document.querySelector('.panel.on h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
@@ -154,16 +135,14 @@
   ags.forEach(function(a){a.addEventListener('change',function(){all.checked=ags.every(function(x){return x.checked})})});
   document.querySelectorAll('[data-prev]').forEach(function(b){b.onclick=function(){show(step-1)}});
   document.querySelectorAll('[data-next]').forEach(function(b){b.onclick=function(){
-    if(step===1){if(!sel()){document.getElementById('err1').textContent='과정을 선택해 주세요.';return}document.getElementById('err1').textContent='';document.getElementById('sumName').textContent=C[sel()];}
-    if(step===2){if(!ags.every(function(a){return a.checked})){document.getElementById('err2').textContent='필수 안내 사항을 모두 확인해 주세요.';return}document.getElementById('err2').textContent='';}
+    if(step===1){if(!ags.every(function(a){return a.checked})){document.getElementById('err2').textContent='필수 안내 사항을 모두 확인해 주세요.';return}document.getElementById('err2').textContent='';}
     show(step+1);
   }});
   document.getElementById('joinForm').addEventListener('submit',function(e){e.preventDefault();
-    var course=sel();
     kpgSubmitJoin(this,course,function(r){
       try{localStorage.setItem('kpg_member',JSON.stringify({name:r.name,course:course,at:Date.now()}))}catch(x){}
-      document.getElementById('doneName').textContent=r.name;document.getElementById('doneCourse').textContent=r.course;
-      document.getElementById('enterBtn').href='classroom.html?c='+course;show(4);
+      document.getElementById('doneName').textContent=r.name;
+      document.getElementById('enterBtn').href='classroom.html'+(course?'?c='+course:'');show(3);
     });
   });
 })();
