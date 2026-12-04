@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kpg-parkgolf.com/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://kpg-parkgolf.com/about.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://kpg-parkgolf.com/license.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://kpg-parkgolf.com/notice.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://kpg-parkgolf.com/apply.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://kpg-parkgolf.com/join.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
