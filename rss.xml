@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>(주)한국파크골프협회</title>
+    <link>https://kpg-parkgolf.com/</link>
+    <description>(주)한국파크골프협회는 파크골프지도사·파크골프심판·파크골프강사 등록 민간자격을 관리·발급하며, 공정하고 안전한 파크골프 문화를 만들어갑니다.</description>
+    <language>ko</language>
+    <copyright>Copyright © 2026 Korea Park Golf Association. All Rights Reserved.</copyright>
+    <lastBuildDate>Mon, 07 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <atom:link href="https://kpg-parkgolf.com/rss.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kpg-parkgolf.com/apple-touch-icon.png</url>
+      <title>(주)한국파크골프협회</title>
+      <link>https://kpg-parkgolf.com/</link>
+    </image>
+    <item>
+      <title>(주)한국파크골프협회 홈페이지 개설 안내</title>
+      <link>https://kpg-parkgolf.com/notice.html#n3</link>
+      <guid isPermaLink="true">https://kpg-parkgolf.com/notice.html#n3</guid>
+      <description>(주)한국파크골프협회 홈페이지(kpg-parkgolf.com)를 개설했습니다. 협회 소개, 등록 자격 안내, 온라인 아카데미(내 강의실)를 이용하실 수 있습니다. 문의 : 02-6462-3711</description>
+      <category>공지사항</category>
+      <pubDate>Fri, 04 Dec 2026 03:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>파크골프지도사·파크골프심판·파크골프강사 등록 민간자격 안내</title>
+      <link>https://kpg-parkgolf.com/notice.html#n2</link>
+      <guid isPermaLink="true">https://kpg-parkgolf.com/notice.html#n2</guid>
+      <description>협회가 관리·발급하는 자격은 파크골프지도사(제2026-003344호), 파크골프심판(제2026-003345호), 파크골프강사(제2026-003346호)이며, 주무부처는 문화체육관광부입니다. 세 자격은 「자격기본법」에 따라 등록된 민간자격으로 국가공인 자격이 아닙니다. 등록 정보는 민간자격정보서비스(www.pqi.or.kr)에서 등록번호로 확인하실 수 있습니다.</description>
+      <category>공지사항</category>
+      <pubDate>Fri, 04 Dec 2026 02:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>온라인 아카데미(내 강의실) 이용 안내</title>
+      <link>https://kpg-parkgolf.com/notice.html#n1</link>
+      <guid isPermaLink="true">https://kpg-parkgolf.com/notice.html#n1</guid>
+      <description>파크골프지도사 1급·파크골프심판 1급 과정은 회원가입 후 내 강의실에서 과정별 20강을 수강하실 수 있습니다. 수강 기간은 2주 이내이며, 합격 기준은 출석률 60% 이상과 온라인 시험 60점 이상입니다.</description>
+      <category>공지사항</category>
+      <pubDate>Fri, 04 Dec 2026 01:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>자격 안내 - 파크골프지도사·심판·강사</title>
+      <link>https://kpg-parkgolf.com/license.html</link>
+      <guid isPermaLink="true">https://kpg-parkgolf.com/license.html</guid>
+      <description>파크골프지도사·파크골프심판·파크골프강사 등록 민간자격 안내. 등록번호, 취득 절차, 비용 및 환불 기준.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>수강신청 - 파크골프지도사·파크골프심판 1급</title>
+      <link>https://kpg-parkgolf.com/apply.html</link>
+      <guid isPermaLink="true">https://kpg-parkgolf.com/apply.html</guid>
+      <description>한국파크골프협회 파크골프지도사·파크골프심판 1급 수강신청. 수강료·응시료 0원, 온라인 수강.</description>
+      <pubDate>Thu, 03 Dec 2026 23:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>협회소개 - (주)한국파크골프협회</title>
+      <link>https://kpg-parkgolf.com/about.html</link>
+      <guid isPermaLink="true">https://kpg-parkgolf.com/about.html</guid>
+      <description>(주)한국파크골프협회 소개, 설립 목적, 주요 사업, 기관 정보와 오시는 길.</description>
+      <pubDate>Thu, 03 Dec 2026 22:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
